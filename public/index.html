@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Mening Archam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#060a1c;--card:#0f1635;--line:#232b55;--ink:#fff;--mut:#9aa6d4;--gold:#f4c14e;--grn:#34d27b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;background:radial-gradient(90% 40% at 50% 0,#10204f,var(--bg)) fixed;color:var(--ink);font:500 16px Manrope,system-ui,sans-serif;padding:max(16px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom))}
+#app{max-width:440px;margin:0 auto}
+h1,.cta,.num{font-family:Unbounded,Manrope,sans-serif}
+h1{font-size:28px;line-height:1.15;margin:8px 0;font-weight:800}h1.sm{font-size:24px}
+.sub,.sub2,small{color:var(--mut)}.sub2{font-size:20px;font-weight:700;margin:0 0 20px;text-align:center}
+.c{text-align:center}.hero{font-size:64px;text-align:center;margin-top:40px}.c h1,.hero+h1{text-align:center}
+.tag{color:var(--gold);font-weight:700;letter-spacing:.12em;font-size:13px;margin-top:6px}
+button{font:inherit;color:var(--ink);border:0;cursor:pointer}
+.cta{width:100%;min-height:58px;border-radius:18px;background:var(--gold);color:#1a1200;font-weight:800;font-size:17px;margin-top:16px}
+.sec{min-height:58px;border-radius:18px;background:var(--card);border:1px solid var(--line);font-weight:700}.sec:disabled{opacity:.4}
+.back{background:none;color:var(--mut);font-weight:700;font-size:17px;padding:6px 0}
+.lang{display:flex;align-items:center;gap:16px;width:100%;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px 16px;margin-bottom:12px;text-align:left}
+.lang.sel{border-color:var(--gold);background:#23201f}.lang b{display:block;font:800 21px Unbounded,sans-serif}.lang small{display:block;margin-top:4px}
+.fl{font-size:34px}.chk{margin-left:auto;width:42px;height:42px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-style:normal;flex:none}
+.lang.sel .chk{background:var(--gold);color:#1a1200;border-color:var(--gold)}
+.tbox{border-radius:22px;overflow:hidden;border:1px solid var(--line);margin:14px auto;max-width:340px;line-height:0}
+.num{font-size:56px;color:var(--gold);text-align:center;margin:16px 0 4px;text-shadow:0 4px 0 #6b4d10}
+.bars{display:flex;gap:10px;margin:10px 0 18px}.bars i{flex:1;height:5px;border-radius:3px;background:#2a3262}.bars i.on{background:var(--gold)}
+input,textarea{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;outline:0}
+.name{font:800 20px Unbounded,sans-serif;padding:20px 16px;border:3px solid var(--gold);border-radius:22px;background:#0e1537}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;margin:12px 0}
+.row{display:flex;gap:12px;margin-top:14px}.row>*{flex:1}.r2{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.picks{display:flex;gap:8px}.pk{flex:1;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:6px;text-align:left;min-width:0}
+.pk .tbox{margin:0 0 8px;border-radius:12px}.pk b{display:block;font-size:14px;line-height:1.2}.pk small{font-size:12px}
+.badge{display:inline-block;background:var(--grn);color:#04210f;font-weight:800;font-size:12px;border-radius:10px;padding:3px 8px;margin-bottom:4px}
+.pbar{height:8px;border-radius:4px;background:#232b55;margin:12px 0}.pbar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#ff6b6b,var(--gold))}
+.qt{font:800 19px Manrope,sans-serif;background:none;border:0;border-bottom:1px dashed var(--line);border-radius:0;padding:12px 0;margin-bottom:12px}
+.o{display:flex;align-items:center;gap:8px;background:#0b1130;border:1px solid var(--line);border-radius:18px;padding:6px 8px 6px 4px;margin-bottom:10px}
+.o.on{border:2px solid var(--grn);background:#12303a}.o input{background:none;border:0}
+.pill{border:1px solid var(--line);background:none;border-radius:12px;padding:10px 12px;font-weight:700;color:var(--mut);white-space:nowrap}.pill.on{background:var(--grn);color:#04210f;border:0}
+.link{background:linear-gradient(135deg,#2fe08a,#1ea760);border-radius:22px;padding:14px;display:flex;gap:10px;align-items:center;box-shadow:0 0 28px #2fe08a55;border:2px solid #7ff0b8}
+.link code{flex:1;font:700 15px ui-monospace,monospace;word-break:break-all;color:#fff}.link button{background:#fff;color:#0a7a3e;font-weight:800;border-radius:16px;padding:14px}
+.cardp{width:100%;background:#13214f;border:1px solid var(--line);border-radius:18px;padding:10px;text-align:center;font-size:11px;line-height:1.3}
+.cardp b{display:block;font:800 15px Unbounded,sans-serif;margin:4px 0}.cardp .p{background:#fff;color:#111;border-radius:12px;padding:4px;font-size:9px;margin-top:6px;word-break:break-all}
+.ms{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.ms div{background:#141a38;border-radius:14px;padding:10px 4px;text-align:center;font-size:12px;color:var(--mut)}
+.ms div.on{border:1px solid var(--gold);background:#2a2418;color:var(--ink)}.ms b{display:block;font-size:22px;color:var(--gold)}
+.ans{display:block;width:100%;text-align:left;margin:8px 0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}.ans.ok{background:#1b6e44}.ans.no{background:#7d2638}
+.chips{display:flex;gap:8px;overflow:auto;margin:8px 0}.chips button{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 12px;white-space:nowrap}.chips .on{border-color:var(--gold)}
+.tabs{display:flex;gap:6px;margin:10px 0}.tabs button{flex:1;padding:10px;border-radius:12px;background:var(--card)}.tabs .on{background:var(--gold);color:#1a1200}
+.swap{width:100%;margin-top:4px;border:1px dashed var(--line);background:none;color:var(--gold);border-radius:14px;padding:12px;font-weight:700}
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#000d;padding:10px 16px;border-radius:20px;opacity:0;transition:.25s;pointer-events:none}#toast.on{opacity:1}
+.tw{animation:tw 2.4s ease-in-out infinite}@keyframes tw{50%{opacity:.4}}@media(prefers-reduced-motion:reduce){.tw{animation:none}}
+</style>
+</head>
+<body>
+<div id="app"></div><div id="toast"></div>
+<script>
+const T={
+uz:{go:'Davom etish →',ny:'YANGI YIL · 2027',made:'kishi o‘z archasini yaratdi',join:'Siz ham shu insonlar orasiga qo‘shiling! 🎄',sub:'Majburiy obuna',subp:'Davom etish uchun obuna bo‘ling',do:'Obuna bo‘lish',did:'Obuna bo‘ldim',nq:'Ismingiz nima?',np:'Archangiz ustida shu ism turadi.',ph:'Ismingiz',ct:'Archa dizaynini tanlang',free:'Bepul',pk:'kishi tanladi',ok:'Shu fasonni tanlayman',qt:'O‘zingiz haqingizda {n} ta savol',qh:'Har savolda to‘g‘ri javobni belgilang. Savol va javoblarni o‘zgartirsangiz bo‘ladi.',qi:'Savol {i} / {n}',rd:'{k} tasi tayyor',ri:'To‘g‘ri',rk:'To‘g‘ri ✓',pv:'Oldingi',nx:'Keyingi',fn:'Yakunlash',bk:'← Orqaga',mk:'To‘g‘ri javobni belgilang',rt:'ARCHANGIZ TAYYOR',of:'{n}ning archasi',ch:'Havolani nusxalab, istoriyaga qo‘ying 👇',cp:'📋 Nusxalash',cd:'Havola nusxalandi',sh:'Shu rasmni istoriyaga qo‘ying va havolani qo‘shing',am:'Meni qanchalik bilasan?',hg:'Archamga osil 👇',se:'Archamni ko‘rish',wh:'Do‘stingiz uchun tilak yozib qoldiring',wp:'Tilaklar Yangi yil 00:00 da ochiladi. Egasi kimdan ekanini bilmaydi.',wn:'Do‘stingiz archasi raqami',wph:'Tilagingiz...',ws:'Yuborish',wd:'Tilak yuborildi 🎁',fd:'Do‘stingiz archasini qidiring',fx:'Masalan: 96853',fb:'Topish',fh:'Raqam archa ustida yozilgan: «Archa №...»',tp:'🏆 Reyting: Top 100 archa',dc:'Archa bezaklari',mr:'Yana {n} kishi qo‘shilsa: {x}',d1:'Gulchambar yonadi',d2:'Qor yog‘adi',d3:'Yulduz nur sochadi',d4:'Archa to‘liq bezanadi',shr:'Havolani ulashish',lk:'{n} ta tilak yopiq',lp:'Do‘stlaringiz yozgan tilaklar 1-yanvar 00:00 da ochiladi. {d} kun {h} soat qoldi.',lo:'Tilaklar ochildi',who:'KIM QANCHA TOPDI',nob:'Hali hech kim yo‘q. Havolani istoriyaga qo‘ying.',fi:'{n}ni qanchalik bilasiz?',st:'Boshlash',yes:'To‘g‘ri! ✅',no:'Noto‘g‘ri ❌',sc:'Natija',mo:'O‘z archangizni yarating 🎄',al:'Siz bu testni allaqachon yechgansiz',nf:'Archa topilmadi',my:'Mening archalarim',nw:'+ Yangi archa',n0:'Haqiqiy archa',n1:'Chiroqlar archasi',n2:'Multfilm archa',sw:'↻ Boshqa savol bering',ov:'Avval obuna havolasini oching',ns:'Obuna topilmadi: {x}',er:'Xatolik. Qayta urinib ko‘ring'},
+ru:{go:'Продолжить →',ny:'НОВЫЙ ГОД · 2027',made:'человек создали свою ёлку',join:'Присоединяйтесь к ним! 🎄',sub:'Обязательная подписка',subp:'Подпишитесь, чтобы продолжить',do:'Подписаться',did:'Я подписался',nq:'Как вас зовут?',np:'Это имя будет на вашей ёлке.',ph:'Ваше имя',ct:'Выберите дизайн ёлки',free:'Бесплатно',pk:'выбрали',ok:'Выбираю этот вариант',qt:'{n} вопросов о вас',qh:'Отметьте верный ответ в каждом вопросе. Вопросы и ответы можно менять.',qi:'Вопрос {i} / {n}',rd:'Готово: {k}',ri:'Верно',rk:'Верно ✓',pv:'Назад',nx:'Далее',fn:'Завершить',bk:'← Назад',mk:'Отметьте верный ответ',rt:'ВАША ЁЛКА ГОТОВА',of:'Ёлка: {n}',ch:'Скопируйте ссылку и добавьте в историю 👇',cp:'📋 Копировать',cd:'Ссылка скопирована',sh:'Поставьте это изображение в историю и добавьте ссылку',am:'Как хорошо ты меня знаешь?',hg:'Повесь шар на мою ёлку 👇',se:'Смотреть мою ёлку',wh:'Оставьте пожелание для друга',wp:'Пожелания откроются в 00:00 в Новый год. Владелец не узнает, от кого они.',wn:'Номер ёлки друга',wph:'Ваше пожелание...',ws:'Отправить',wd:'Пожелание отправлено 🎁',fd:'Найдите ёлку друга',fx:'Например: 96853',fb:'Найти',fh:'Номер указан на ёлке: «Ёлка №...»',tp:'🏆 Рейтинг: Топ 100 ёлок',dc:'Украшения ёлки',mr:'Ещё {n} человек — и откроется: {x}',d1:'Гирлянда горит',d2:'Идёт снег',d3:'Звезда сияет',d4:'Ёлка полностью украшена',shr:'Поделиться ссылкой',lk:'Закрытых пожеланий: {n}',lp:'Пожелания друзей откроются 1 января в 00:00. Осталось {d} дн. {h} ч.',lo:'Пожелания открыты',who:'КТО СКОЛЬКО УГАДАЛ',nob:'Пока никого. Добавьте ссылку в историю.',fi:'Как хорошо вы знаете {n}?',st:'Начать',yes:'Верно! ✅',no:'Неверно ❌',sc:'Результат',mo:'Создай свою ёлку 🎄',al:'Вы уже проходили этот тест',nf:'Ёлка не найдена',my:'Мои ёлки',nw:'+ Новая ёлка',n0:'Настоящая ёлка',n1:'Ёлка с огнями',n2:'Мультяшная ёлка',sw:'↻ Другой вопрос',ov:'Сначала откройте ссылку подписки',ns:'Подписка не найдена: {x}',er:'Ошибка. Попробуйте ещё раз'},
+kg:{go:'Улантуу →',ny:'ЖАҢЫ ЖЫЛ · 2027',made:'адам өз арчасын жасады',join:'Сиз да алардын катарына кошулуңуз! 🎄',sub:'Милдеттүү жазылуу',subp:'Улантуу үчүн жазылыңыз',do:'Жазылуу',did:'Жазылдым',nq:'Атыңыз ким?',np:'Бул ат арчаңыздын үстүндө турат.',ph:'Атыңыз',ct:'Арчанын дизайнын тандаңыз',free:'Бекер',pk:'адам тандады',ok:'Ушул үлгүнү тандайм',qt:'Өзүңүз тууралуу {n} суроо',qh:'Ар бир суроодо туура жоопту белгилеңиз. Суроо жана жоопторду өзгөртсөңүз болот.',qi:'Суроо {i} / {n}',rd:'{k} даяр',ri:'Туура',rk:'Туура ✓',pv:'Мурунку',nx:'Кийинки',fn:'Бүтүрүү',bk:'← Артка',mk:'Туура жоопту белгилеңиз',rt:'АРЧАҢЫЗ ДАЯР',of:'{n} арчасы',ch:'Шилтемени көчүрүп, историяга салыңыз 👇',cp:'📋 Көчүрүү',cd:'Шилтеме көчүрүлдү',sh:'Бул сүрөттү историяга салып, шилтемени кошуңуз',am:'Мени канчалык билесиң?',hg:'Арчама илин 👇',se:'Арчамды көрүү',wh:'Досуңуз үчүн каалоо жазыңыз',wp:'Каалоолор Жаңы жылда 00:00до ачылат. Ээси кимден экенин билбейт.',wn:'Досуңуздун арчасынын номери',wph:'Каалооңуз...',ws:'Жөнөтүү',wd:'Каалоо жөнөтүлдү 🎁',fd:'Досуңуздун арчасын издеңиз',fx:'Мисалы: 96853',fb:'Табуу',fh:'Номер арчанын үстүндө жазылган: «Арча №...»',tp:'🏆 Рейтинг: Топ 100 арча',dc:'Арча жасалгасы',mr:'Дагы {n} адам кошулса: {x}',d1:'Гирлянда күйөт',d2:'Кар жаайт',d3:'Жылдыз нур чачат',d4:'Арча толук жасалат',shr:'Шилтемени бөлүшүү',lk:'{n} каалоо жабык',lp:'Досторуңуздун каалоолору 1-январь 00:00до ачылат. {d} күн {h} саат калды.',lo:'Каалоолор ачылды',who:'КИМ КАНЧА ТАПТЫ',nob:'Азырынча эч ким жок. Шилтемени историяга салыңыз.',fi:'{n} дегенди канчалык билесиз?',st:'Баштоо',yes:'Туура! ✅',no:'Туура эмес ❌',sc:'Жыйынтык',mo:'Өз арчаңызды жасаңыз 🎄',al:'Сиз бул тестти өткөнсүз',nf:'Арча табылган жок',my:'Менин арчаларым',nw:'+ Жаңы арча',n0:'Чыныгы арча',n1:'Чырактуу арча',n2:'Мультфильм арча',sw:'↻ Башка суроо',ov:'Адегенде жазылуу шилтемесин ачыңыз',ns:'Жазылуу табылган жок: {x}',er:'Ката. Кайра аракет кылыңыз'}};
+const tg=window.Telegram&&Telegram.WebApp;try{tg.ready();tg.expand();tg.setHeaderColor('#060a1c');tg.setBackgroundColor('#060a1c')}catch(e){}
+const U=(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user)||{id:0,first_name:'Mehmon'};
+const A=document.getElementById('app'),$=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hap=t=>{try{tg.HapticFeedback.impactOccurred(t||'light')}catch(e){}};
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1900)}
+let S={},C={},L='uz',E,P,AD,cur='ch',_t;
+const api=async(p,b)=>{const r=await fetch('/api/'+p,{method:b?'POST':'GET',headers:{'content-type':'application/json','x-init-data':(tg&&tg.initData)||'','x-dev-user':new URLSearchParams(location.search).get('dev')||''},body:b?JSON.stringify(b):undefined});const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.error||r.status),{status:r.status,j});return j};
+const tr=(k,v={})=>{let s=(T[L][k]??T.uz[k]??k);for(const x in v)s=s.replace('{'+x+'}',v[x]);return s};
+const show=h=>{A.innerHTML=h;window.scrollTo(0,0)};
+const openU=u=>{try{/t\.me/.test(u)?tg.openTelegramLink(u):tg.openLink(u)}catch(e){window.open(u,'_blank')}};
+const SP=()=>(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.start_param)||new URLSearchParams(location.search).get('t');
+const link=no=>`https://t.me/${S.bot}/${S.app}?startapp=${no}`;
+const bars=n=>`<div class="bars">${[1,2,3].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</div>`;
+const back=f=>`<button class="back" onclick="${f}">${tr('bk')}</button>`;
+/* ===== Archa rasmlari ===== */
+const COL=['#ff4d6d','#ffd23f','#3ec6ff','#ff8a3d','#a66cff'],SL=[];
+for(let r=0;r<6;r++)for(let c=0;c<=r;c++)SL.push([150+(c-r/2)*40,92+r*36]);
+function tree(k,names=[],empty=false){
+let b=['<rect width="300" height="340" fill="#0a1233"/>','<rect width="300" height="340" fill="#03050f"/>','<rect width="300" height="340" fill="url(#g2)"/><path d="M258 34a22 22 0 1 0 14 32a17 17 0 1 1 -14 -32z" fill="#fff3c4"/>'][k],s='';
+if(k==0){s='<rect x="138" y="280" width="24" height="30" fill="#6b4423"/><path d="M150 40 L48 285 H252Z" fill="#14502f"/><path d="M150 40 L74 250 H226Z" fill="#1d6b3f"/><path d="M150 40 L102 205 H198Z" fill="#268a50"/>';SL.forEach((p,i)=>{if(i%2)s+=`<circle cx="${p[0]+15}" cy="${p[1]+14}" r="4.5" fill="${COL[i%5]}"/>`});b+='<ellipse cx="150" cy="345" rx="190" ry="40" fill="#dfe6ff"/>'}
+if(k==1){for(let i=0;i<13;i++)s+=`<line x1="150" y1="42" x2="${150+(i-6)*19}" y2="305" stroke="#ffd98a" stroke-width="2.2" stroke-dasharray="1 5" opacity=".85"/>`;s+='<path d="M150 70 Q215 92 92 132 Q225 162 62 205 Q235 240 42 290" fill="none" stroke="#f4c14e" stroke-width="2.4" stroke-dasharray="1 4"/><ellipse cx="150" cy="330" rx="110" ry="30" fill="#f4c14e" opacity=".18"/>'}
+if(k==2){s='<rect x="136" y="276" width="28" height="34" fill="#7a4a24"/><path d="M150 40 L62 195 H238Z" fill="#2fbf6a"/><path d="M150 110 L40 288 H260Z" fill="#2fbf6a"/><path d="M150 40 V195 H238Z" fill="#1f9a54" opacity=".55"/><path d="M62 195 q22 16 44 0 q22 16 44 0 q22 16 44 0 q22 16 44 0M40 288 q22 16 44 0 q22 16 44 0 q22 16 44 0 q22 16 44 0 q22 16 44 0" stroke="#fff" stroke-width="8" fill="none"/><rect x="62" y="296" width="36" height="26" rx="3" fill="#ff5b6e"/><rect x="204" y="294" width="32" height="28" rx="3" fill="#3ec6ff"/>';b+='<ellipse cx="150" cy="350" rx="200" ry="40" fill="#e6eaff"/>'}
+let o='';SL.forEach((p,i)=>{const n=names[i];if(n)o+=`<circle cx="${p[0]}" cy="${p[1]}" r="16" fill="${COL[i%5]}" class="${k==1?'tw':''}"/><text x="${p[0]}" y="${p[1]+3}" font-size="7.5" font-weight="800" fill="#2a1a00" text-anchor="middle">${esc(n.slice(0,7))}</text>`;else if(empty)o+=`<circle cx="${p[0]}" cy="${p[1]}" r="14" fill="none" stroke="#fff" stroke-opacity=".4" stroke-dasharray="3 3"/>`});
+return `<svg viewBox="0 0 300 340" width="100%" role="img"><defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c2a7a"/><stop offset="1" stop-color="#6b5bd6"/></linearGradient></defs>${b}${s}<text x="150" y="48" font-size="30" text-anchor="middle">⭐</text>${o}</svg>`}
+
+
+/* ===== Til ===== */
+function langScr(){const LS=[['uz','🇺🇿','O‘zbek tili','Ilova o‘zbekcha bo‘ladi'],['ru','🇷🇺','Русский','Приложение будет на русском'],['kg','🇰🇬','Кыргызча','Колдонмо кыргызча болот']];
+show(`<div class="hero">🎄</div><h1>Tilni tanlang</h1><p class="sub2">Выберите язык · Тилди тандаңыз</p>`+LS.map(([c,f,n,d])=>`<button class="lang ${c==L?'sel':''}" onclick="setL('${c}')"><span class="fl">${f}</span><span><b>${n}</b><small>${d}</small></span><i class="chk">${c==L?'✓':''}</i></button>`).join('')+`<button class="cta" onclick="setLang()">${tr('go')}</button>`)}
+function setL(c){L=c;hap('soft');langScr()}
+async function setLang(){S.lang=L;try{await api('lang',{lang:L})}catch(e){}flow()}
+
+/* ===== Hisoblagich ===== */
+function splash(){const n=S.total;
+show(`<div class="tag c">${tr('ny')}</div><div class="tbox">${tree(1)}</div><div class="num" id="cnt">0</div><div class="c">${tr('made')}</div><h1 class="c sm" style="margin-top:18px">${tr('join')}</h1><button class="cta" onclick="gate('start',()=>nameThen(pick))">${tr('go')}</button>`);
+let v=0;const st=Math.max(1,Math.ceil(n/40)),id=setInterval(()=>{v=Math.min(n,v+st);const e=$('#cnt');if(!e)return clearInterval(id);e.textContent=v.toLocaleString('ru');if(v>=n)clearInterval(id)},25)}
+
+/* ===== Majburiy obuna: havola ochilmaguncha tasdiqlanmaydi ===== */
+function gate(kind,next){const Ls=S.ch[kind],key='g'+kind[0];if(!Ls.length||S[key])return next();const seen=new Set();
+show(`<h1 class="c" style="margin-top:30px">${tr('sub')}</h1><p class="sub c">${tr('subp')}</p>`+Ls.map((c,i)=>`<button class="card r2" style="width:100%;color:inherit" data-u="${esc(c.u)}" data-i="${i}"><b>${esc(c.n)}</b><span style="color:var(--gold)">${tr('do')}</span></button>`).join('')+`<button class="cta" id="ok" style="opacity:.45">${tr('did')}</button>`);
+A.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{openU(b.dataset.u);seen.add(b.dataset.i);b.querySelector('span').textContent='✓';if(seen.size==Ls.length)$('#ok').style.opacity=1});
+$('#ok').onclick=async()=>{if(seen.size<Ls.length)return toast(tr('ov'));
+try{const r=await api('gate',{kind});if(!r.ok)return toast(tr('ns',{x:r.miss.join(', ')}));S[key]=1;hap('medium');next()}catch(e){toast(tr('er'))}}}
+
+/* ===== Ism ===== */
+function nameThen(next){if(S.name)return next();
+show(`${back('flow()')}${bars(1)}<h1 class="sm">${tr('nq')}</h1><p class="sub">${tr('np')}</p><input class="name" id="nm" maxlength="20" placeholder="${tr('ph')}" value="${esc(U.first_name||'')}"><button class="cta" id="nx">${tr('go').replace(' →','')}</button>`);
+$('#nx').onclick=async()=>{const v=$('#nm').value.trim();if(!v)return toast(tr('ph'));try{await api('name',{name:v});S.name=v;next()}catch(e){toast(tr('er'))}}}
+
+/* ===== Archa tanlash ===== */
+function pick(){show(`${back('flow()')}${bars(2)}<h1 class="sm">${tr('ct')}</h1><div class="picks">`+[0,1,2].map(k=>`<button class="pk" onclick="preview(${k})"><div class="tbox">${tree(k)}</div><span class="badge">${tr('free')}</span><b>${tr('n'+k)}</b><small>${S.byK[k]} ${tr('pk')}</small></button>`).join('')+`</div>`)}
+function preview(k){show(`${back('pick()')}<h1 class="sm">${tr('n'+k)} · ${tr('free')}</h1><div class="tbox" style="max-width:100%">${tree(k,['Aziza','Bobur','Sevara','Jasur','Malika','Otabek','Laylo','Sardor','Zarina','Akmal'],true)}</div><button class="cta" onclick="startEd(${k})">${tr('ok')}</button>`)}
+
+/* ===== Savollar ===== */
+function startEd(k){E={k,i:0,q:S.qs.map(q=>({t:q.t,o:[...q.o],c:null})),pool:S.reserve.map(q=>({t:q.t,o:[...q.o]}))};editor()}
+function editor(){const q=E.q[E.i],n=E.q.length,d=E.q.filter(x=>x.c!=null).length;
+show(`${back('preview(E.k)')}${bars(3)}<h1 class="sm">${tr('qt',{n})}</h1><p class="sub">${tr('qh')}</p><div class="pbar"><i style="width:${Math.max(4,d/n*100)}%"></i></div>
+<div class="card"><div class="r2"><b class="sub">${tr('qi',{i:E.i+1,n})}</b><b class="sub">${tr('rd',{k:d})}</b></div>
+<input class="qt" value="${esc(q.t)}" oninput="E.q[E.i].t=this.value">`+
+q.o.map((o,j)=>`<div class="o ${q.c===j?'on':''}"><input value="${esc(o)}" oninput="E.q[E.i].o[${j}]=this.value"><button class="pill ${q.c===j?'on':''}" onclick="mark(${j})">${tr(q.c===j?'rk':'ri')}</button></div>`).join('')+
+`<button class="swap" onclick="swapQ()">${tr('sw')}</button></div><div class="row"><button class="sec" onclick="prevQ()" ${E.i?'':'disabled'}>${tr('pv')}</button><button class="cta" style="margin:0" onclick="nextQ()">${E.i==n-1?tr('fn'):tr('nx')}</button></div>`)}
+function mark(j){E.q[E.i].c=j;hap('soft');editor()}
+function swapQ(){const r=E.pool.shift();if(!r)return;const q=E.q[E.i];E.pool.push({t:q.t,o:q.o});E.q[E.i]={t:r.t,o:[...r.o],c:null};hap('soft');editor()}
+function prevQ(){if(E.i){E.i--;editor()}}
+async function nextQ(){if(E.q[E.i].c==null)return toast(tr('mk'));if(E.i<E.q.length-1){E.i++;return editor()}
+let m=E.q.findIndex(x=>x.c==null);if(m>=0){E.i=m;toast(tr('mk'));return editor()}
+m=E.q.findIndex(x=>!x.t.trim()||x.o.some(o=>!o.trim()));if(m>=0){E.i=m;toast(tr('er'));return editor()}
+try{const r=await api('tree',{k:E.k,q:E.q.map(({t,o,c})=>({t,o,c}))});C[r.no]={name:S.name,k:E.k};S.mine.unshift(r.no);S.total++;S.byK[E.k]++;gate('end',()=>done(r.no))}catch(e){toast(tr('er'))}}
+
+/* ===== Archangiz tayyor ===== */
+function done(no){const t=C[no],nm=tr('of',{n:esc(t.name)});
+show(`<div class="tag">${tr('rt')}</div><h1 class="sm">${nm}</h1><p class="sub">${tr('ch')}</p><div class="link"><code>${link(no).replace('https://','')}</code><button onclick="copyL(${no})">${tr('cp')}</button></div>
+<div class="row" style="align-items:center"><div class="cardp"><div style="color:var(--gold)">ARCHA №${no} · ${tr('ny').split(' · ')[0]} 2027</div><b>${nm}</b>${tree(t.k)}<b style="font-size:12px">${tr('am')}</b>${tr('hg')}<div class="p">${link(no).replace('https://','')}</div></div><p class="sub">${tr('sh')}</p></div>
+<button class="cta" onclick="dash(${no})">${tr('se')}</button>`)}
+function copyL(no){(navigator.clipboard?navigator.clipboard.writeText(link(no)):Promise.reject()).then(()=>toast(tr('cd'))).catch(()=>toast(link(no)))}
+function shareL(no){const u='https://t.me/share/url?url='+encodeURIComponent(link(no))+'&text='+encodeURIComponent('🎄 '+tr('am'));try{tg.openTelegramLink(u)}catch(e){window.open(u)}}
+
+/* ===== Tilak: faqat do‘st testini yechganda ===== */
+const wishBox=no=>`<div class="card"><b>🎁 ${tr('wh')}</b><p class="sub" style="margin:6px 0 10px">${tr('wp')}</p><textarea id="wt" rows="2" maxlength="200" placeholder="${tr('wph')}"></textarea><button class="cta" style="min-height:48px;font-size:15px" onclick="sendWish(${no})">${tr('ws')}</button></div>`;
+async function sendWish(no){const x=$('#wt').value.trim();if(!x)return toast(tr('wph'));try{await api('wish',{no,txt:x});$('#wt').value='';hap('medium');toast(tr('wd'))}catch(e){toast(tr('er'))}}
+
+/* ===== Archamni ko‘rish ===== */
+const MS=[5,15,25,40];
+async function dash(no){let d;try{d=await api('dash/'+no)}catch(e){return toast(tr('nf'))}
+const n=d.takers.length,ms=d.left,dd=Math.max(0,Math.floor(ms/864e5)),hh=Math.max(0,Math.floor(ms%864e5/36e5)),nxt=MS.find(m=>m>n),ls=S.mine;
+show((ls.length>1?`<div class="chips">${ls.map(x=>`<button class="${x==no?'on':''}" onclick="dash(${x})">№${x}</button>`).join('')}</div>`:'')+
+`<div class="tag">ARCHA №${no}</div><h1 class="sm">${tr('of',{n:esc(d.name)})}</h1><div class="tbox" style="max-width:100%">${tree(d.k,d.takers.map(x=>x.name))}</div>
+<div class="card"><b>🔎 ${tr('fd')}</b><div class="row" style="margin-top:10px"><input id="fi" inputmode="numeric" placeholder="${tr('fx')}" style="flex:2"><button class="cta" style="margin:0;min-height:50px;font-size:15px" onclick="findT()">${tr('fb')}</button></div><p class="sub" style="font-size:13px;margin:8px 0 0">${tr('fh')}</p></div>
+<button class="card r2" style="width:100%;color:inherit" onclick="top100()"><b>${tr('tp')}</b><span>›</span></button>
+<div class="card"><div class="r2"><b>${tr('dc')}</b>${nxt?`<b style="color:var(--gold);font-size:13px;text-align:right">${tr('mr',{n:nxt-n,x:tr('d'+(MS.indexOf(nxt)+1))})}</b>`:''}</div><div class="pbar"><i style="width:${Math.min(100,Math.max(4,n/40*100))}%"></i></div><div class="ms">${MS.map((m,i)=>`<div class="${n>=m?'on':''}"><b>${m}</b>${tr('d'+(i+1))}</div>`).join('')}</div></div>
+<button class="cta" onclick="shareL(${no})">${tr('shr')}</button>
+<div class="card"><b>🔒 ${tr('lk',{n:d.wc})}</b><p class="sub" style="margin:6px 0 0">${ms>0?tr('lp',{d:dd,h:hh}):tr('lo')}</p>${d.wishes?d.wishes.map(w=>`<div class="card" style="margin:8px 0 0">${esc(w)}</div>`).join(''):''}</div>
+<div class="card"><b class="sub">${tr('who')}</b>${n?d.takers.map(x=>`<div class="r2" style="padding:10px 0;border-top:1px solid var(--line)"><span>${esc(x.name)}</span><b style="color:var(--gold)">${x.s} / ${x.n}</b></div>`).join(''):`<p style="margin:10px 0 0">${tr('nob')}</p>`}</div>
+<button class="sec" style="width:100%" onclick="pick()">${tr('nw')}</button>`)}
+function findT(){const v=$('#fi').value.trim();if(!/^\d{1,12}$/.test(v))return toast(tr('nf'));friend(v)}
+async function top100(){let r=[];try{r=await api('top')}catch(e){}
+show(`<button class="back" onclick="flow()">${tr('bk')}</button><h1 class="sm">${tr('tp')}</h1>`+r.map((x,i)=>`<div class="card r2" style="margin:8px 0"><span>${i+1}. №${x.no} · ${esc(x.name)}</span><b style="color:var(--gold)">${x.c}</b></div>`).join(''))}
+
+/* ===== Do‘st testni yechadi ===== */
+async function friend(no){let t;try{t=await api('tree/'+no)}catch(e){return show(`<h1 class="c" style="margin-top:40px">${tr('nf')}</h1><button class="cta" onclick="pick()">${tr('mo')}</button>`)}
+if(t.owner)return dash(no);
+if(t.done)return show(`<h1 class="c sm" style="margin-top:40px">${tr('al')}</h1><button class="cta" onclick="pick()">${tr('mo')}</button>`);
+P={no,i:t.next,s:t.s,q:t.q,n:t.q.length};
+show(`<div class="tag">ARCHA №${no}</div><h1 class="sm">${tr('of',{n:esc(t.name)})}</h1><div class="tbox" style="max-width:100%">${tree(t.k)}</div><p class="sub c">${tr('fi',{n:esc(t.name)})}</p><button class="cta" onclick="ask()">${tr('st')}</button>`)}
+function ask(){if(P.i>=P.n)return fin();const q=P.q[P.i],n=P.n;
+show(`<div class="bars"><i class="on" style="flex:${P.i+1}"></i><i style="flex:${Math.max(0.001,n-P.i-1)}"></i></div><div class="sub">${tr('qi',{i:P.i+1,n})}</div><h1 class="sm">${esc(q.t)}</h1>`+q.o.map((o,j)=>`<button class="ans" data-j="${j}">${esc(o)}</button>`).join('')+`<div id="fb"></div>`);
+A.querySelectorAll('.ans').forEach(b=>b.onclick=async()=>{A.querySelectorAll('.ans').forEach(x=>x.disabled=true);const j=+b.dataset.j;let r;
+try{r=await api('answer',{no:P.no,i:P.i,j})}catch(e){A.querySelectorAll('.ans').forEach(x=>x.disabled=false);return toast(tr('er'))}
+if(r.ok)P.s++;A.querySelectorAll('.ans').forEach((x,m)=>{if(m==r.c)x.classList.add('ok');else if(m==j)x.classList.add('no')});hap(r.ok?'light':'heavy');
+const last=P.i==n-1;$('#fb').innerHTML=`<h1 class="sm c">${tr(r.ok?'yes':'no')}</h1><button class="cta" id="n">${last?tr('sc'):tr('nx')}</button>`;$('#n').onclick=()=>{P.i++;ask()}})}
+async function fin(){let r;try{r=await api('take',{no:P.no})}catch(e){return toast(tr('er'))}
+show(`<h1 class="c">${tr('sc')}</h1><div class="num">${r.s} / ${r.n}</div>${wishBox(P.no)}<button class="cta" onclick="pick()">${tr('mo')}</button>`)}
+
+/* ===== Admin (o‘zbekcha) ===== */
+const saveCfg=()=>{clearTimeout(_t);_t=setTimeout(()=>api('admin/save',{ch:AD.ch,qs:AD.qs,reserve:AD.reserve}).then(()=>{S.ch=AD.ch;S.qs=AD.qs;S.reserve=AD.reserve}).catch(()=>toast(tr('er'))),500)};
+async function admin(t){if(t)cur=t;if(!AD){try{AD=await api('admin')}catch(e){return toast(tr('er'))}}
+const tabs=`<div class="tabs">${[['ch','Obuna'],['qs','Savollar'],['rs','Zaxira'],['st','Statistika']].map(([k,n])=>`<button class="${k==cur?'on':''}" onclick="admin('${k}')">${n}</button>`).join('')}</div>`;let b='';
+if(cur=='ch')b=['start','end'].map(k=>`<b>${k=='start'?'Boshida (ism va archadan oldin)':'Oxirida (test tugagach)'}</b>`+AD.ch[k].map((c,i)=>`<div class="card r2"><span>${esc(c.n)}<br><small>${esc(c.u)}</small></span><button class="pill" onclick="delCh('${k}',${i})">✕</button></div>`).join('')).join('')+`<div class="card"><input id="cn" placeholder="Nomi" style="margin-bottom:8px"><input id="cu" placeholder="https://t.me/kanal"><div class="row"><button class="sec" onclick="addCh('start')">Boshiga</button><button class="sec" onclick="addCh('end')">Oxiriga</button></div></div><p class="sub">Telegram kanalida bot admin bo‘lsa obuna haqiqatan tekshiriladi.</p>`;
+if(cur=='qs'||cur=='rs'){const K=cur=='qs'?'qs':'reserve';b=AD[K].map((q,i)=>`<div class="card"><textarea rows="2" oninput="AD.${K}[${i}].t=this.value;saveCfg()">${esc(q.t)}</textarea>`+q.o.map((o,j)=>`<input value="${esc(o)}" style="margin-top:6px" oninput="AD.${K}[${i}].o[${j}]=this.value;saveCfg()">`).join('')+`<button class="pill" style="margin-top:8px" onclick="delQ('${K}',${i})">O‘chirish</button></div>`).join('')+`<button class="cta" onclick="addQ('${K}')">+ Savol qo‘shish</button>`}
+if(cur=='st')b=[['Foydalanuvchilar',AD.stats.users],['Yaratilgan archalar',AD.stats.trees],['Test yechilgan',AD.stats.takes],['Yozilgan tilaklar',AD.stats.wishes],['O‘rtacha ball',AD.stats.avg]].map(([n,v])=>`<div class="card r2"><span>${n}</span><b class="num" style="font-size:22px;margin:0;text-shadow:none">${v}</b></div>`).join('');
+show(`<h1 class="sm">Admin panel</h1>${tabs}${b}<button class="back" style="margin-top:18px" onclick="window._u=1;flow()">Foydalanuvchi ko‘rinishi</button>`)}
+function addCh(k){const n=$('#cn').value.trim(),u=$('#cu').value.trim();if(!n||!/^https?:\/\//.test(u))return toast('Nom va to‘liq havola kiriting');AD.ch[k].push({n,u});saveCfg();admin()}
+function delCh(k,i){AD.ch[k].splice(i,1);saveCfg();admin()}
+function addQ(K){AD[K].push({t:'Yangi savol',o:['','','','']});saveCfg();admin()}
+function delQ(K,i){if(K=='qs'&&AD.qs.length<=3)return toast('Kamida 3 ta savol qolsin');AD[K].splice(i,1);saveCfg();admin()}
+
+/* ===== Kirish nuqtasi ===== */
+function flow(){
+if(S.admin&&!window._u)return admin();
+if(!S.lang)return langScr();
+const sp=SP();if(sp)return gate('start',()=>nameThen(()=>friend(sp)));
+if(S.mine.length)return dash(S.mine[0]);
+splash()}
+(async()=>{try{S=await api('boot')}catch(e){return A.innerHTML='<p style="text-align:center;margin-top:80px">⚠️ Telegram ichida oching<br><small>(Open in Telegram)</small></p>'}
+L=S.lang||'uz';flow()})();
+</script>
+</body>
+</html>
