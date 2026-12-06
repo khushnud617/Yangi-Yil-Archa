@@ -242,7 +242,8 @@ await init();
 app.listen(E.PORT || 3000, async () => {
   console.log('Server ishga tushdi');
   if (!URL_ || !BOT) return console.warn('PUBLIC_URL va BOT_USERNAME o‘rnatilmagan — bot sozlanmadi');
-  console.log('webhook', (await tgApi('setWebhook', { url: `${URL_}/bot/${SECRET}`, secret_token: SECRET, allowed_updates: ['message'] })).ok);
+  const w = await tgApi('setWebhook', { url: `${URL_}/bot/${SECRET}`, secret_token: SECRET, allowed_updates: ['message'] });
+console.log('webhook', w.ok, w.description || '');
   await tgApi('setMyCommands', { commands: [{ command: 'start', description: 'Boshlash' }, { command: 'archam', description: 'Mening archalarim' }] });
   await tgApi('setChatMenuButton', { menu_button: { type: 'web_app', text: '🎄 Archam', web_app: { url: URL_ } } });
 });
