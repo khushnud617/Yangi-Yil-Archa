@@ -12,7 +12,7 @@ const SECRET = crypto.createHash('sha256').update(TOKEN).digest('hex').slice(0, 
 pg.types.setTypeParser(20, Number);
 const db = new pg.Pool({ connectionString: E.DATABASE_URL, ssl: E.DATABASE_URL && !/localhost|railway\.internal/.test(E.DATABASE_URL) ? { rejectUnauthorized: false } : false });
 const Q = (s, p) => db.query(s, p).then(r => r.rows);
-const tgApi = (m, b) => fetch(`https://api.telegram.org/bot${TOKEN}/${m}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b) }).then(r => r.json()).catch(e => ({ ok: false, description: String(e) }));
+const tgApi = (m, b) => fetch(`https://api.telegram.org/bot${TOKEN}/${m}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b) }).then(r => r.json()).then(r => { if (!r.ok) console.warn('TG xato', m, r.description); return r; }).catch(e => ({ ok: false, description: String(e) }));
 const esc = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
 
 const M = {
